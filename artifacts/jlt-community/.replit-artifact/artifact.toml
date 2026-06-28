@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "JLT Community"
+version = "1.0.0"
+id = "artifacts/jlt-community"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23254
+
+[services.development]
+run = "pnpm --filter @workspace/jlt-community run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/jlt-community", "run", "build" ]
+publicDir = "artifacts/jlt-community/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23254"
+BASE_PATH = "/"

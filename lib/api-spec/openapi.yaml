@@ -3,20 +3,30 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: JLT Community API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: ads
+    description: Classified ads
+  - name: news
+    description: News articles
+  - name: events
+    description: Community events
+  - name: forums
+    description: Forum threads and posts
+  - name: magazine
+    description: Magazine articles
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +34,357 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /ads:
+    get:
+      operationId: listAds
+      tags: [ads]
+      summary: List classified ads
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of ads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Ad"
+    post:
+      operationId: createAd
+      tags: [ads]
+      summary: Post a classified ad
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdInput"
+      responses:
+        "201":
+          description: Created ad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ad"
+
+  /ads/{id}:
+    get:
+      operationId: getAd
+      tags: [ads]
+      summary: Get a classified ad
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Ad detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ad"
+
+  /ads/featured:
+    get:
+      operationId: listFeaturedAds
+      tags: [ads]
+      summary: Get featured ads
+      responses:
+        "200":
+          description: Featured ads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Ad"
+
+  /news:
+    get:
+      operationId: listNews
+      tags: [news]
+      summary: List news articles
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of news articles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NewsArticle"
+
+  /news/{id}:
+    get:
+      operationId: getNewsArticle
+      tags: [news]
+      summary: Get a news article
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: News article detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsArticle"
+
+  /news/latest:
+    get:
+      operationId: listLatestNews
+      tags: [news]
+      summary: Get latest news articles
+      responses:
+        "200":
+          description: Latest news
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NewsArticle"
+
+  /magazine:
+    get:
+      operationId: listMagazineArticles
+      tags: [magazine]
+      summary: List magazine articles
+      parameters:
+        - name: issue
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of magazine articles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MagazineArticle"
+
+  /magazine/{id}:
+    get:
+      operationId: getMagazineArticle
+      tags: [magazine]
+      summary: Get a magazine article
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Magazine article detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MagazineArticle"
+
+  /events:
+    get:
+      operationId: listEvents
+      tags: [events]
+      summary: List community events
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: upcoming
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: List of events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Event"
+    post:
+      operationId: createEvent
+      tags: [events]
+      summary: Create a community event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EventInput"
+      responses:
+        "201":
+          description: Created event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+
+  /events/{id}:
+    get:
+      operationId: getEvent
+      tags: [events]
+      summary: Get an event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Event detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+
+  /events/upcoming:
+    get:
+      operationId: listUpcomingEvents
+      tags: [events]
+      summary: Get upcoming events
+      responses:
+        "200":
+          description: Upcoming events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Event"
+
+  /forums:
+    get:
+      operationId: listForumCategories
+      tags: [forums]
+      summary: List forum categories
+      responses:
+        "200":
+          description: Forum categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ForumCategory"
+
+  /forums/threads:
+    get:
+      operationId: listForumThreads
+      tags: [forums]
+      summary: List forum threads
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of threads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ForumThread"
+    post:
+      operationId: createForumThread
+      tags: [forums]
+      summary: Create a forum thread
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ForumThreadInput"
+      responses:
+        "201":
+          description: Created thread
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForumThread"
+
+  /forums/threads/{id}:
+    get:
+      operationId: getForumThread
+      tags: [forums]
+      summary: Get a forum thread with posts
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Thread with posts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForumThread"
+
+  /forums/threads/hot:
+    get:
+      operationId: listHotThreads
+      tags: [forums]
+      summary: Get hot/trending threads
+      responses:
+        "200":
+          description: Hot threads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ForumThread"
+
+  /community/stats:
+    get:
+      operationId: getCommunityStats
+      tags: [health]
+      summary: Get community stats summary
+      responses:
+        "200":
+          description: Community stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +395,326 @@ components:
       required:
         - status
 
+    CommunityStats:
+      type: object
+      properties:
+        totalMembers:
+          type: integer
+        totalAds:
+          type: integer
+        totalEvents:
+          type: integer
+        totalThreads:
+          type: integer
+        activeToday:
+          type: integer
+      required:
+        - totalMembers
+        - totalAds
+        - totalEvents
+        - totalThreads
+        - activeToday
+
+    Ad:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        price:
+          type: ["number", "null"]
+        currency:
+          type: string
+        category:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        location:
+          type: string
+        contactName:
+          type: string
+        contactEmail:
+          type: string
+        isFeatured:
+          type: boolean
+        createdAt:
+          type: string
+      required:
+        - id
+        - title
+        - description
+        - category
+        - location
+        - contactName
+        - contactEmail
+        - isFeatured
+        - createdAt
+
+    AdInput:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        price:
+          type: ["number", "null"]
+        currency:
+          type: string
+        category:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        location:
+          type: string
+        contactName:
+          type: string
+        contactEmail:
+          type: string
+      required:
+        - title
+        - description
+        - category
+        - location
+        - contactName
+        - contactEmail
+
+    NewsArticle:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        summary:
+          type: string
+        content:
+          type: string
+        author:
+          type: string
+        category:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        publishedAt:
+          type: string
+        readTime:
+          type: integer
+        tags:
+          type: array
+          items:
+            type: string
+      required:
+        - id
+        - title
+        - summary
+        - content
+        - author
+        - category
+        - publishedAt
+        - readTime
+        - tags
+
+    MagazineArticle:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        subtitle:
+          type: ["string", "null"]
+        content:
+          type: string
+        author:
+          type: string
+        coverImageUrl:
+          type: ["string", "null"]
+        issue:
+          type: string
+        category:
+          type: string
+        publishedAt:
+          type: string
+        featured:
+          type: boolean
+      required:
+        - id
+        - title
+        - content
+        - author
+        - issue
+        - category
+        - publishedAt
+        - featured
+
+    Event:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        venue:
+          type: string
+        address:
+          type: string
+        category:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        startDate:
+          type: string
+        endDate:
+          type: ["string", "null"]
+        price:
+          type: ["number", "null"]
+        isFree:
+          type: boolean
+        organizerName:
+          type: string
+        maxAttendees:
+          type: ["integer", "null"]
+        currentAttendees:
+          type: integer
+      required:
+        - id
+        - title
+        - description
+        - venue
+        - address
+        - category
+        - startDate
+        - isFree
+        - organizerName
+        - currentAttendees
+
+    EventInput:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        venue:
+          type: string
+        address:
+          type: string
+        category:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        startDate:
+          type: string
+        endDate:
+          type: ["string", "null"]
+        price:
+          type: ["number", "null"]
+        isFree:
+          type: boolean
+        organizerName:
+          type: string
+        maxAttendees:
+          type: ["integer", "null"]
+      required:
+        - title
+        - description
+        - venue
+        - address
+        - category
+        - startDate
+        - isFree
+        - organizerName
+
+    ForumCategory:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        slug:
+          type: string
+        threadCount:
+          type: integer
+        icon:
+          type: string
+      required:
+        - id
+        - name
+        - description
+        - slug
+        - threadCount
+        - icon
+
+    ForumThread:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: string
+        authorName:
+          type: string
+        category:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        replyCount:
+          type: integer
+        viewCount:
+          type: integer
+        isHot:
+          type: boolean
+        isPinned:
+          type: boolean
+        createdAt:
+          type: string
+        lastActivityAt:
+          type: string
+      required:
+        - id
+        - title
+        - content
+        - authorName
+        - category
+        - tags
+        - replyCount
+        - viewCount
+        - isHot
+        - isPinned
+        - createdAt
+        - lastActivityAt
+
+    ForumThreadInput:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        authorName:
+          type: string
+        category:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+      required:
+        - title
+        - content
+        - authorName
+        - category
+        - tags
