@@ -26,8 +26,7 @@ export default function Home() {
           />
           {/* Gradient overlay — dark at left for text, fades right */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/20" />
-          {/* Subtle bottom fade into page */}
-          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background/80 to-transparent" />
+
         </div>
 
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
