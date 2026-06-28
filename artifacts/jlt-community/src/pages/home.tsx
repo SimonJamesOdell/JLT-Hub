@@ -16,32 +16,47 @@ export default function Home() {
   return (
     <div className="flex-1">
       {/* Hero Section */}
-      <section className="relative bg-muted/30 pt-16 pb-24 lg:pt-24 lg:pb-32 overflow-hidden">
+      <section className="relative pt-20 pb-28 lg:pt-32 lg:pb-40 overflow-hidden min-h-[580px] flex items-center">
+        {/* Full-bleed JLT photo background */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/jlt_tripadvisor.jpg"
+            alt="Jumeirah Lake Towers skyline"
+            className="w-full h-full object-cover object-center"
+          />
+          {/* Gradient overlay — dark at left for text, fades right */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/20" />
+          {/* Subtle bottom fade into page */}
+          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background/80 to-transparent" />
+        </div>
+
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
           <div className="max-w-2xl">
-            <Badge variant="outline" className="mb-4 bg-background border-primary/20 text-primary px-3 py-1 text-sm font-medium">
+            <Badge className="mb-4 bg-primary/20 border-primary/40 text-primary-foreground backdrop-blur px-3 py-1 text-sm font-medium">
               Welcome to the neighbourhood
             </Badge>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-foreground leading-tight mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white leading-tight mb-6 drop-shadow-lg">
               Your digital hub for <span className="text-primary">JLT life.</span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
+            <p className="text-lg md:text-xl text-white/80 mb-8 max-w-xl leading-relaxed drop-shadow">
               Connect with neighbors, discover local events, find your next apartment, and stay updated with the community magazine.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" asChild className="rounded-full px-8">
+              <Button size="lg" asChild className="rounded-full px-8 shadow-lg">
                 <Link href="/classifieds">Browse Classifieds</Link>
               </Button>
-              <Button size="lg" variant="outline" asChild className="rounded-full px-8">
+              <Button size="lg" variant="outline" asChild className="rounded-full px-8 bg-white/10 border-white/40 text-white hover:bg-white/20 backdrop-blur">
                 <Link href="/events">Explore Events</Link>
               </Button>
             </div>
           </div>
         </div>
-        
-        {/* Abstract shapes for background */}
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-secondary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl translate-y-1/2 pointer-events-none" />
+
+        {/* Location tag bottom-right */}
+        <div className="absolute bottom-6 right-6 z-10 flex items-center gap-1.5 text-white/60 text-xs font-medium">
+          <MapPin className="h-3 w-3" />
+          <span>Jumeirah Lake Towers, Dubai</span>
+        </div>
       </section>
 
       {/* Stats Bar */}
